@@ -1,0 +1,210 @@
+---
+title: "REGRESION_LOG_BIN_ORD_POISS"
+author: "Varios"
+ 1. HEMSY ILA ESPINAL SANTOS
+2. LUY MIGUEL HUAMAN ORE
+3. MARIA EVA CALDERON MORON
+4. KEISY DARLYN CACERES DE LA CRUZ
+5. SALVADOR EDMUNDO SANTOS HUAHUACHAMBI
+
+format: html
+editor: visual
+---
+
+# PARTE 1: LA TEORÍA 
+
+### 1. ¿Por qué usar Regresión Logística y no Lineal?
+
+En tu base de datos `bac_aguda`, el desenlace es `meningitis_bacteriana_aguda` que tiene dos valores: "Presente" o "Ausente".
+
+- Si usáramos una regresión lineal normal, el modelo predeciría valores como 0.5, 1.2 o -0.3. ¡Pero la meningitis no puede ser "-0.3"! Solo puede ser 0 (Ausente) o 1 (Presente).
+
+- La **Regresión Logística** resuelve esto transformando la probabilidad (que va de 0 a 1) a una escala de **Odds** (posibilidades) y luego a **Log-Odds** (logaritmo). Esto asegura que la predicción siempre se quede entre 0 y 1.
+
+### 2. El concepto de Odds y Odds Ratio (OR)
+
+- **Probabilidad (p):** Es la chance de que ocurra un evento. Si 10 de 100 pacientes tienen meningitis, la probabilidad es 0.10 (10%).
+
+- **Odds (posibilidades):** Es la razón entre que ocurra y que no ocurra. Fórmula: `p / (1 - p)`. En el ejemplo anterior: `0.10 / 0.90 = 0.111`. Se lee como "1 a 9" (1 chance de tenerla por cada 9 de no tenerla).
+
+- **Logit:** Es el logaritmo natural de los Odds. `ln(0.111) = -2.19`. El modelo de R calcula coeficientes en esta escala.
+
+- **Odds Ratio (OR):** Es el resultado de exponenciar el coeficiente (`exp(coef)`).
+
+  - **OR = 1:** No hay asociación (la variable no afecta el riesgo).
+
+  - **OR \> 1:** Factor de riesgo (aumenta las posibilidades).
+
+  - **OR \< 1:** Factor protector (disminuye las posibilidades).
+
+### 3. ¿Qué significa "Univariado" vs "Ajustado"?
+
+- **Univariado (lo que haremos hoy):** Evaluamos cada variable por separado contra el desenlace. Por ejemplo, vemos el efecto de la Edad sola, luego el efecto del Sexo solo, etc. No toma en cuenta que la edad y la glucosa puedan estar relacionadas entre sí.
+
+- **Multivariado (Ajustado):** Metemos todas las variables en un mismo modelo. Esto "ajusta" el efecto de una variable controlando el efecto de las demás (confusión). El documento que enviaste menciona que en una tesis formal se debe hacer el multivariado después. Hoy haremos el univariado tal como lo pide tu material de práctica.
+
+### 4. El problema de los Datos Faltantes (`NA`) en tu base
+
+En tu CSV `bac_aguda`, muchas filas tienen `NA` (ej. falta `glucosa_lcr`, falta `proteina_lcr`).
+
+- R por defecto usa **"eliminación por lista" (listwise deletion)**: Si a un paciente le falta un solo dato de las variables que elegiste, lo borra completo para esa regresión.
+
+- Esto significa que si metes 5 variables con muchos `NA`, el modelo final podría calcularse con muy pocos pacientes. La teoría dice que debes tener cuidado con esto al interpretar los resultados.
+
+PARTE 2:
+
+### Paso 1:
+
+###  1. Cargar librerías y los datos
+
+```{r}
+# Cargar paquetes necesarios
+library(tidyverse)
+library(rio)
+library(gtsummary)
+library(here) 
+
+# Cargar tu base de datos
+# Asegúrate de que el archivo esté en tu directorio de trabajo
+
+bac_aguda <- import(here("data", "bac_aguda.csv"))
+# Revisar la estructura de los datos
+glimpse(bac_aguda)
+```
+
+### Paso 2: Limpieza Profunda y Creación de Factores
+
+**Teoría:** R es muy estricto. Si una variable categórica está guardada como texto ("Presente", "Ausente") o número ("1", "2"), R intentará hacer cálculos matemáticos raros. Debemos decirle a R que son **Factores** (categorías). Además, debemos definir cuál es el nivel de referencia (el "grupo control").
+
+Antes de hacer la regresión, debemos asegurarnos de que las variables categóricas sean factores y que tengan una categoría de referencia clara.
+
+- Para el desenlace (`meningitis_bacteriana_aguda`), usaremos "Ausente" como referencia (ya que queremos ver el riesgo de que esté "Presente").
+
+- Para el sexo, usaremos "Femenino" como referencia (o "2" si es tu caso, dependiendo de cómo esté codificado, pero en tu CSV hay texto).
+
+- **Nota importante:** En tu CSV hay muchos valores `NA`. R los manejará automáticamente eliminando esas filas en el modelo (listwise deletion), lo cual es normal en estos ejercicios.
+
+```{r}
+bac_aguda_clean <- bac_aguda |>
+  mutate(
+    # 1. Convertir desenlace a factor
+    meningitis_bacteriana_aguda = factor(meningitis_bacteriana_aguda),
+    
+    # 2. Establecer el nivel de referencia ("Ausente" es el control)
+    meningitis_bacteriana_aguda = relevel(meningitis_bacteriana_aguda, ref = "Ausente"),
+    
+    # 3. Arreglar el Sexo. En tu CSV hay "Femenino", "masculino" y "2".
+    # Vamos a unificar para que no haya errores. Asumiremos que "2" es "masculino".
+    sexo = case_when(
+      sexo == "2" ~ "masculino",
+      TRUE ~ as.character(sexo) # Deja los demás como están (Femenino, masculino)
+    ),
+    sexo = factor(sexo),
+    sexo = relevel(sexo, ref = "Femenino") # Femenino será la referencia (el control)
+  )
+
+```
+
+*Nota: Si tu código original dice que "2" es femenino, cambia el `"masculino"` por `"Femenino"` en el case_when.*
+
+### Paso 3: Regresión Logística Univariada (Manual)
+
+Vamos a calcular el Odds Ratio (OR) para la variable `edad` (numérica) y `glucosa_lcr` (numérica) para ver cómo lo harías de forma individual.
+
+**Teoría:** La función `glm()` (Generalized Linear Model) ajusta el modelo. `family = binomial` le dice a R: "Oye, mi desenlace es binario (0/1), usa la función logística"
+
+```{r}
+# Modelo 1: Relación entre Edad y Meningitis
+modelo_edad <- glm(meningitis_bacteriana_aguda ~ edad, 
+                   family = binomial, 
+                   data = bac_aguda_clean)
+
+# Veamos los coeficientes crudos (Log-Odds). Difícil de interpretar.
+summary(modelo_edad)$coef
+
+# Veamos el OR (exponenciando el coeficiente)
+# cbind() junta las columnas. exp() los convierte a OR. confint() calcula el IC 95%
+resultados_edad <- exp(cbind(OR = coef(modelo_edad), confint(modelo_edad)))
+resultados_edad[-1, , drop = FALSE] # [-1,] elimina el intercepto (la constante)
+
+
+# Calcular OR e Intervalo de Confianza (95%)
+exp(cbind(OR = coef(modelo_edad), confint(modelo_edad)))[-1, , drop=FALSE]
+
+# Modelo para Glucosa en LCR
+modelo_glucosa <- glm(meningitis_bacteriana_aguda ~ glucosa_lcr, 
+                      family = binomial, 
+                      data = bac_aguda_clean)
+
+exp(cbind(OR = coef(modelo_glucosa), confint(modelo_glucosa)))[-1, , drop=FALSE]
+```
+
+**¿Qué te dirá esto?** Si el OR de la edad es 1.02, significa que por cada año que cumple el paciente, las odds de tener meningitis aumentan un 2%. Si el intervalo de confianza (2.5 % - 97.5 %) no incluye el 1, es estadísticamente significativo.
+
+### Paso 4: La Tabla Mágica con `gtsummary`
+
+**Teoría:** `tbl_uvregression()` es una función que, por debajo, corre un modelo `glm` para cada variable que le pongas en `include`, extrae el OR, el IC y el valor P, y los junta en una tabla. `bold_p(t = 0.05)` pone en negrita los valores P significativos. `modify_header` cambia los nombres de las columnas.
+
+```{r}
+
+# Configurar el idioma a español en las tablas
+theme_gtsummary_language(language = "es")
+
+# Crear la tabla
+tabla_bac_aguda <- bac_aguda_clean |>
+  tbl_uvregression(
+    # 1. Variables predictoras (elige las que tengan menos NA para que el modelo corra bien)
+    include = c(edad, sexo, glucosa_lcr, proteina_lcr, leucocitos_lcr),
+    
+    # 2. Variable desenlace
+    y = meningitis_bacteriana_aguda,
+    
+    # 3. Método: Modelo Lineal Generalizado con distribución binomial (Regresión Logística)
+    method = glm,
+    method.args = list(family = binomial),
+    
+    # 4. Exponentiate = TRUE es crucial: convierte los log-odds a Odds Ratios (OR)
+    exponentiate = TRUE,
+    
+    # 5. Intervalos de confianza al 95%
+    conf.int = TRUE,
+    
+    # 6. Ocultar la columna de N (número de pacientes) porque con los NA varía por fila
+    hide_n = TRUE,
+    
+    # 7. Formato de los números
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    
+    # 8. Etiquetas bonitas para las variables
+    label = list(
+      edad ~ "Edad (años)",
+      sexo ~ "Sexo",
+      glucosa_lcr ~ "Glucosa en LCR",
+      proteina_lcr ~ "Proteína en LCR",
+      leucocitos_lcr ~ "Leucocitos en LCR"
+    )
+  ) |>
+  bold_labels() |>      # Negrita a las variables
+  bold_p(t = 0.05) |>   # Negrita a los P < 0.05
+  modify_header(estimate = "**OR no ajustado**", p.value = "**Valor P**")
+
+# Imprimir
+tabla_bac_aguda
+```
+
+# PARTE 3: ¿CÓMO INTERPRETAR LA TABLA FINAL?
+
+Cuando ejecutes `tabla_bac_aguda`, mira la columna **"OR no ajustado"** y la columna **"Valor P"**.
+
+1.  **Imagina que en Edad sale OR = 1.05 y Valor P = 0.001 (en negrita).**
+
+    - *Interpretación:* "Por cada año de aumento en la edad, las *odds* (posibilidades) de presentar meningitis bacteriana aguda aumentan significativamente un 5% (OR = 1.05; p \< 0.05)".
+
+2.  **Imagina que en Sexo (masculino vs femenino) sale OR = 0.60 y Valor P = 0.200.**
+
+    - *Interpretación:* "Ser masculino (en comparación con femenino) se asocia con un 40% menos de odds de meningitis. Sin embargo, esta asociación NO es estadísticamente significativa (OR = 0.60; p = 0.200)".
+
+3.  **Imagina que en Glucosa en LCR sale OR = 1.02.**
+
+    - *Interpretación:* "Por cada unidad que sube la glucosa en LCR, las odds de meningitis aumentan un 2%".

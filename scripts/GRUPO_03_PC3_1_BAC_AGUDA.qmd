@@ -1,0 +1,545 @@
+---
+title: "Análisis de supervivencia usando el método de Kaplan-Meier //Regresión de riesgos proporcionales (PH) de Cox"
+
+author:"Alumnos grupo 03"
+
+1. HEMSY ILA ESPINAL SANTOS
+2. LUY MIGUEL HUAMAN ORE
+3. MARIA EVA CALDERON MORON
+---
+
+# Análisis de supervivencia usando el método de Kaplan-Meier //Regresión de riesgos proporcionales (PH) de Cox
+
+# 
+
+- Análisis de supervivencia usando el método de Kaplan-Meier
+- Regresión de riesgos proporcionales (PH) de Cox
+
+**ANTES DE ELLO INSTALAMOS Y CARGAMOS LOS PAQUETES:**
+
+ descarga e instala los paquetes necesarios desde CRAN. Solo se ejecuta **una vez** por computadora.
+
+### Instalar (si es necesario)
+
+```{r}
+install.packages("broom")
+install.packages("survival")
+install.packages("survminer")
+install.packages("ggsurvfit")
+```
+
+### Cargar paquetes
+
+carga en memoria los paquetes instalados. Se ejecuta **cada vez** que abres R.
+
+```{r}
+library(tidyverse)
+library(lubridate)
+library(survival)
+library(survminer)
+library(gtsummary)
+library(broom)
+library(here)
+library(rio)
+library(ggsurvfit)
+```
+
+#  Estimaciones de supervivencia usando el método de Kaplan-Meier
+
+## 1. El dataset para este ejercicio
+
+El dataset cancer_pulmon contiene datos de 228 individuos. Para el primer ejecicio haremos uso de las siguientes 3 variables:
+
+- tiempo_d: tiempo de supervivencia observado en días.
+- estado: indica si el parcipante tuvo el evento (falleció) o si fue censurado (0=censura, 1=evento).
+- sexo: sexo del parcipante (femenino o masculino).
+
+Cargando el dataset cancer_pulmon
+
+```{r}
+cancer_pulmon <- import(here("data", "s11_cancer_pulmon.csv"))
+```
+
+Vistazo al dataset
+
+```{r}
+cancer_pulmon |> 
+  select(tiempo_d, estado, sexo) |> 
+  summary()
+```
+
+**Interpretación de la salida:**
+
+- `tiempo_d`: min ≈ 5, mediana ≈ 310, max ≈ 1022, con **NA** si hay faltantes. Rango amplio → datos de seguimiento muy heterogéneos.
+
+- `estado`: numérico 0/1. La media (≈ 0.72) indica que \~72 % de los pacientes tuvo el evento (falleció) y \~28 % fue censurado.
+
+- `sexo`: tabla de frecuencias. `masculino` ≈ 138, `femenino` ≈ 90 → muestra desbalanceada hacia hombres.
+
+ES NECESARIO detectar NA, rangos absurdos (tiempos negativos), y el balance evento/censura antes de modelar.
+
+##  2. El desenlace en el análisis de supervivencia
+
+Kaplan-Meier estima la probabilidad de supervivencia para distintos puntos de tiempo. En R, usamos la función `Surv()` para crear la variable "respuesta" o desenlace. Este tipo de desenlace incluye a su vez estado del participante (con el evento o sin el evento) y tiempo.
+
+```{r}
+Surv(cancer_pulmon$tiempo_d, cancer_pulmon$estado)
+```
+
+construye el objeto de respuesta para supervivencia: un vector de dos columnas (tiempo, estado).
+
+**Interpretación de la salida:** imprime una matriz tipo:
+
+- **Fila 1:** 306 días, estado 1 → falleció al día 306.
+
+- **Fila 2:** 455 días, estado 1 → falleció al día 455.
+
+- **Fila 3:** 1010 días, estado 0 → **censurado** al día 1010 (vivo o perdido).
+
+**Regla:** estado = 1 → evento; estado = 0 → censura. Esta es la pieza que alimenta a `survfit()` y `coxph()`.
+
+## — Ajuste Kaplan‑Meier global
+
+```{r}
+km = survfit(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon)
+```
+
+estima la curva de supervivencia global (sin predictores, por eso `~ 1`).
+
+**Interpretación:** no imprime nada porque el resultado se guarda en `km`. Si lo imprimes (`km`), verás una tabla con columnas `n`, `events`, `median`, `0.95LCL`, `0.95UCL`:
+
+- `n = 228` → pacientes totales.
+
+- `events = 165` → número de fallecimientos observados.
+
+- `median = 310` → mediana de supervivencia en días.
+
+- `0.95LCL / 0.95UCL` → IC 95 % de la mediana.
+
+Es la **estimación no paramétrica** de la supervivencia: no asume forma funcional, solo cuenta eventos y personas en riesgo en cada tiempo.
+
+¿Qué hay dentro del objeto km?
+
+```{r}
+str(km)
+```
+
+muestra la estructura interna de `km`.
+
+**Interpretación de la salida:** verás una lista con:
+
+- `n` → tamaño muestral.
+
+- `time` → vector de tiempos donde ocurrió un evento o censura.
+
+- `n.risk` → número en riesgo en cada tiempo.
+
+- `n.event` → eventos en cada tiempo.
+
+- `n.censor` → censuras en cada tiempo.
+
+- `surv` → probabilidad de supervivencia estimada en cada tiempo.
+
+- `std.err` → error estándar.
+
+- `conf.int` → IC 95 %.
+
+- `strata`, `call`, etc.
+
+**Para qué sirve:** entender qué hay “dentro” del modelo. La columna `surv` es la que se grafica en el eje Y; `time` es el eje X; `n.risk` alimenta la tabla de riesgo.
+
+## 1. Gráfico de Kaplan‑Meier global (sin IC ni tabla de riesgo)
+
+La información contenida en el objeto creado con las estimaciones puede ser mejor visualizada en los gráficos de Kaplan-Meier.
+
+```{r}
+survfit2(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) |>  
+  ggsurvfit() +
+  labs(
+    x = "Días",
+    y = "Probabilidad de supervivencia global"
+  ) +
+  add_censor_mark()
+```
+
+ajusta el KM con `survfit2()` y lo grafica con `ggsurvfit()`; añade etiquetas y marcas de censura.
+
+**Interpretación:** curva escalonada descendente; cada escalón = fallecimiento; marcas verticales = censurados.
+
+la curva de supervivencia global de los 228 pacientes con cáncer de pulmón, sin distinguir por ningún grupo.
+
+**Cómo interpretarlo:**
+
+- **Eje X:** días transcurridos desde el inicio del seguimiento.
+
+- **Eje Y:** probabilidad acumulada de seguir vivo (de 0 a 1).
+
+- **Curva escalonada:** cada escalón hacia abajo = un fallecimiento. La curva solo puede bajar, nunca subir.
+
+- **Tramos horizontales:** periodos sin eventos (tiempo entre muertes).
+
+- **Caídas verticales:** magnitud de la reducción de la probabilidad de supervivencia cuando ocurre un evento.
+
+- **Marcas de censura (líneas verticales pequeñas):** pacientes que no fallecieron al final del seguimiento o se retiraron antes. No modifican la altura de la curva, pero reducen el número de sujetos en riesgo después.
+
+**Lectura global:** la curva empieza en 1 (100 % vivos al día 0) y desciende progresivamente. Al final del seguimiento la probabilidad de supervivencia es baja (cercana a 0.1). La forma escalonada indica que los eventos ocurren en momentos discretos (días concretos), no de forma continua.
+
+## 2. Gráfico de Kaplan‑Meier global + IC 95 % + tabla de riesgo
+
+La función `add_confidence_interval()` añade los intervalos de confianza al 95% (sombreado en gris) para las estimaciones de probabilidad de supervivencia.
+
+```{r}
+survfit2(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) |>  
+  ggsurvfit() +
+  labs(
+    x = "Días",
+    y = "Probabilidad de supervivencia global"
+  ) + 
+  add_censor_mark() +
+  add_confidence_interval() +
+  add_risktable()
+```
+
+- **Banda gris sombreada:** intervalo de confianza al 95 % de la probabilidad de supervivencia en cada punto temporal. Indica la **incertidumbre** de la estimación.
+
+- **Tabla de riesgo (debajo del eje X):** número de pacientes que permanecen **en riesgo** (vivos y aún en seguimiento) en distintos momentos.
+
+**Cómo interpretarlo:**
+
+- La banda de IC se **estrecha al inicio** (hay muchos pacientes en riesgo → estimación precisa) y se **ensancha al final** (quedan pocos pacientes → estimación imprecisa).
+
+- Cuando la banda toca o cruza el 0 o el 1, la estimación es muy inestable.
+
+- La tabla de riesgo te dice **cuánta información sostiene la curva** en cada tramo: si a los 800 días solo quedan 10 pacientes en riesgo, cualquier estimación a partir de ahí es frágil.
+
+- **Regla práctica:** no interpretes la cola final de la curva si el número en riesgo es muy pequeño (\< 10).
+
+## Estimación de la supervivencia a x años.
+
+evalúa la curva KM exactamente en `time = 365.25` días.
+
+```{r}
+summary(survfit(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon), times = 365.25)
+```
+
+**Interpretación de la salida:** imprime una fila con:
+
+- `time = 365.25` → punto evaluado.
+
+- `n.risk` → pacientes aún en riesgo al año.
+
+- `n.event` → eventos acumulados hasta ese punto.
+
+- `surv = 0.41` → **probabilidad de supervivencia al año = 41 %**.
+
+- `std.err`, `lower 95% CI`, `upper 95% CI` → error estándar e IC.
+
+**Lectura:** “el 41 % de los pacientes seguía vivo al año de seguimiento (IC 95 %: X–Y)”.
+
+## 3. Gráfico con cuantil (supervivencia al año)
+
+```{r}
+survfit2(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) |>
+  ggsurvfit() +
+  labs(
+    x = "Días",
+    y = "Probabilidad de supervivencia global"
+  ) + 
+  add_confidence_interval() +
+  add_risktable() +
+  add_quantile(x_value = 365.25, linewidth = .7)
+
+```
+
+la curva global con una **línea vertical en x = 365.25 días** (1 año) y una línea horizontal hasta el eje Y.
+
+**Cómo interpretarlo:**
+
+- La línea vertical marca el punto temporal de interés (1 año).
+
+- La línea horizontal proyecta la probabilidad de supervivencia **en ese instante** sobre el eje Y.
+
+- En este caso: **probabilidad de supervivencia al año ≈ 0.41 (41 %)**.
+
+- Es decir, **41 de cada 100 pacientes seguían vivos un año después del inicio del estudio**.
+
+- Este tipo de gráfico es útil para responder preguntas concretas (“¿cuál es la supervivencia a 1 año?”) sin tener que leer toda la curva.
+
+###  Estimación mediana del tiempo de supervivencia
+
+ajusta el KM sobre el dataset `lung` (incluido en `survival`), no sobre `cancer_pulmon`.
+
+```{r}
+survfit(Surv(time, status) ~ 1, data = lung)
+```
+
+**Interpretación de la salida:**
+
+- `n = 228`, `events = 165`
+
+- `median = 310` → **mediana de supervivencia = 310 días**
+
+- `0.95LCL = 285`, `0.95UCL = 363` → IC 95 % de la mediana.
+
+**Lectura:** el 50 % de los pacientes falleció antes de 310 días; el otro 50 % sobrevivió más. La mediana es preferible a la media porque la distribución de tiempos de supervivencia es asimétrica.
+
+## 4. Gráfico con cuantil (mediana de supervivencia)
+
+```{r}
+survfit2(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) |>
+  ggsurvfit() +
+  labs(
+    x = "Días",
+    y = "Probabilidad de supervivencia global"
+  ) + 
+  add_confidence_interval() +
+  add_risktable() +
+  add_quantile(y_value = 0.5, linewidth = .7)
+```
+
+**Qué muestra:** la curva global con una **línea horizontal en y = 0.5** (probabilidad de supervivencia del 50 %) y una línea vertical hasta el eje X.
+
+**Cómo interpretarlo:**
+
+- La línea horizontal en 0.5 representa el punto donde **la mitad de los pacientes ya falleció y la mitad sigue viva**.
+
+- La línea vertical proyecta ese punto sobre el eje X → **mediana de supervivencia**.
+
+- En este dataset: **mediana ≈ 310 días**.
+
+- Interpretación: **el 50 % de los pacientes falleció antes de los 310 días; el otro 50 % sobrevivió más de 310 días.**
+
+- La mediana es preferible a la media en supervivencia porque los datos **no siguen una distribución normal** (suelen estar sesgados a la derecha por los censurados y por supervivientes largos).
+
+##  Configurar `gtsummary` en español
+
+cambia etiquetas de las tablas de `gtsummary` a español.
+
+```{r}
+theme_gtsummary_language(language = "es")
+```
+
+**Interpretación:** no produce salida visible; a partir de aquí las tablas dicen “Característica”, “Valor P”, etc. Es solo cosmético.
+
+## Bloque 14 — Tabla de supervivencia a 1 año
+
+genera una tabla de publicación con la supervivencia al año y su IC.
+
+```{r}
+survfit(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) %>% 
+  tbl_survfit(
+    times = 365.25,
+    label_header = "**Supervivencia a 1 año (IC 95%)**"
+  )
+```
+
+**Interpretación de la salida:** tabla de una fila:
+
+| **Supervivencia a 1 año (IC 95 %)** |
+|:------------------------------------|
+| 41 % (35 %–47 %)                    |
+
+**Lectura:** es la versión “de informe” del bloque 9. Se reporta en el texto del artículo como *“la supervivencia global a 1 año fue del 41 % (IC 95 %: 35–47)”*.
+
+##  — Tabla de la mediana
+
+ tabla con la mediana de supervivencia (prob = 0.5).
+
+```{r}
+survfit(Surv(tiempo_d, estado) ~ 1, data = cancer_pulmon) |>  
+  tbl_survfit(
+    probs = 0.5,
+    label_header = "**Supervivencia a 1 año (IC 95%)**"
+  )
+
+```
+
+**Interpretación de la salida:**
+
+| **Supervivencia a 1 año (IC 95 %)** |
+|:------------------------------------|
+| 310 (285–363)                       |
+
+**Lectura:** mediana de supervivencia = 310 días (IC 95 %: 285–363).
+
+##  — Log‑rank por sexo
+
+ test de log‑rank para comparar las curvas de supervivencia entre hombres y mujeres.
+
+```{r}
+survdiff(Surv(tiempo_d, estado) ~ sexo, data = cancer_pulmon)
+```
+
+El valor de p = 0.001 de la prueba de log-rank indica que existe una diferencia estadísticamente significativa en la supervivencia global de varones y mujeres.
+
+- `N` → pacientes por grupo (90 mujeres, 138 hombres).
+
+- `Observed` → fallecimientos observados por grupo.
+
+- `Expected` → fallecimientos esperados si no hubiera diferencia.
+
+- **Mujeres:** 45 observados vs 57.4 esperados → **mueren menos de lo esperado**.
+
+- **Hombres:** 120 observados vs 107.6 esperados → **mueren más de lo esperado**.
+
+- `Chisq = 7.7`, `p = 0.001` → **diferencia estadísticamente significativa**.
+
+**Lectura:** “la supervivencia difiere significativamente entre sexos (log‑rank p = 0.001); las mujeres presentan mejor supervivencia que los hombres”.
+
+**Limitación:** el log‑rank no da tamaño de efecto ni ajusta por confusores. Para eso, Cox.
+
+##  5. Gráfico de Kaplan‑Meier por sexo + log‑rank
+
+```{r}
+survfit2(Surv(tiempo_d, estado) ~ sexo, data = cancer_pulmon) |>
+  ggsurvfit() +
+  labs(
+    x = "Días",
+    y = "Supervivencia global"
+  ) + 
+  add_confidence_interval() +
+  add_risktable() +
+  add_pvalue(caption = "Log-rank {p.value}")
+```
+
+**Qué muestra:** **dos curvas** de supervivencia, una para cada sexo (masculino vs femenino), con sus IC 95 %, tabla de riesgo y el valor p del test de log‑rank.
+
+**Cómo interpretarlo:**
+
+- Cada curva representa la supervivencia de un grupo.
+
+- **Si las curvas se separan** → los tiempos de supervivencia difieren entre grupos.
+
+- **Si las curvas se cruzan o se superponen** → no hay evidencia de diferencia.
+
+- El **test de log‑rank** contrasta formalmente si las curvas son iguales:
+
+  - **p = 0.001** → diferencia **estadísticamente significativa** entre hombres y mujeres.
+
+- En este dataset, la curva femenina está **por encima** de la masculina durante casi todo el seguimiento → las mujeres sobreviven más tiempo.
+
+- **Cuidado:** el log‑rank solo dice *si* hay diferencia, **no cuánto**. No da tamaño de efecto. Para cuantificar la diferencia se usa Cox (HR).
+
+**Limitaciones del log‑rank:**
+
+- Solo compara **una variable** a la vez.
+
+- No ajusta por confusores.
+
+- Asume que las curvas no se cruzan (riesgos proporcionales).
+
+# El modelo de regresión de Cox
+
+## El dataset para este ejercicio
+
+El dataset para esta parte de la sesión incluye información de 213 pacientes. Entre las variables estan:
+
+- tiempo_hosp_d: días de hospitalización
+- estado: indica si el evento de interés esta presente (fallecido).
+- acv_tipo - y otras covariables
+
+Cargando el dataset `acv_data`
+
+```{r}
+acv_data <- import(here("data", "s11_acv_data.csv"))
+```
+
+**Qué hace:** lee el CSV de ACV (213 filas) y lo guarda en `acv_data`.
+
+**Interpretación:** no hay salida; verifica que el objeto exista con `dim(acv_data)`. Variables clave: `tiempo` (días de hospitalización), `estado` (Vivo/Fallecido), `acv_tipo` (isquémico/hemorrágico), más covariables.
+
+## — Cox univariable con `acv_tipo`
+
+ajusta un modelo de Cox con `acv_tipo` como único predictor. `estado == "Fallecido"` convierte Vivo/Fallecido en 0/1.
+
+```{r}
+coxph(Surv(tiempo, estado == "Fallecido") ~ acv_tipo, data = acv_data)
+
+```
+
+- **Interpretación de la salida :**
+
+- `coef = -0.65` → log‑hazard ratio (escala log).
+
+- `exp(coef) = 0.52` → **hazard ratio (HR) = 0.52**.
+
+- `p = 0.001` → asociación significativa.
+
+- IC 95 % del HR: aprox. 0.35–0.77 (no cruza 1).
+
+**Lectura:** “en cualquier momento, los pacientes con ACV isquémico tienen una tasa instantánea de fallecimiento del 52 % de la de los pacientes con ACV hemorrágico (HR = 0.52; IC 95 %: 0.35–0.77; p = 0.001)”. Es decir, **el ACV isquémico se asocia a menor riesgo de muerte** que el hemorrágico.
+
+**Concepto clave:** HR es una **razón de tasas instantáneas**, no de probabilidades acumuladas. HR \< 1 → menor riesgo; HR \> 1 → mayor riesgo; HR = 1 → sin efecto.
+
+##  — Tabla de Cox univariable con `gtsummary`
+
+ convierte el modelo Cox en una tabla de publicación, exponenciando (`exp = TRUE`) para mostrar HR en vez de log‑HR.
+
+```{r}
+coxph(Surv(tiempo, estado == "Fallecido") ~ acv_tipo, data = acv_data) %>% 
+  tbl_regression(exp = TRUE) 
+```
+
+INTREPRETACION:
+
+**Lectura:** la fila de referencia (Hemorrágico) no tiene HR (es el comparador). La fila Isquémico muestra HR = 0.52 con IC que **no incluye 1** → efecto significativo. Es la misma información del bloque 19, pero formateada para informe.
+
+##  — Tabla de Cox univariable para múltiples covariables
+
+corre **un modelo Cox separado por cada covariable** (univariable, no ajustado) y los junta en una sola tabla. `bold_p(t = 0.05)` resalta en negrita los p \< 0.05.
+
+```{r}
+tabla_cox <- acv_data |>
+  tbl_uvregression(
+    include = c(sexo, diabetes, glasgow, p_sistolica, p_diastolica, 
+                leuco, acv_tipo, referido_desde),
+    y = Surv(tiempo, estado == "Fallecido"),
+    method = coxph,
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    hide_n = TRUE,
+    add_estimate_to_reference_rows = FALSE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      sexo ~ "Sexo",
+      diabetes ~ "Diabetes mellitus tipo 2",
+      glasgow ~ "Escala de Coma de Glasgow",
+      p_sistolica ~ "Presión arterial sistólica (mmHg)",
+      p_diastolica ~ "Presión arterial diastólica (mmHg)",
+      leuco ~ "Recuento de glóbulos blancos (10³/μL)",
+      acv_tipo ~ "Tipo de accidente cerebrovascular",
+      referido_desde ~ "Referido desde"
+    )
+  ) |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**HR no ajustado**", p.value = "**Valor P**")
+```
+
+**Interpretación de la salida:** una tabla con una fila por covariable (o por nivel, si es categórica), cada una con su **HR crudo**, IC 95 % y valor p.
+
+**Cómo leerla:**
+
+- Cada HR compara el nivel de esa covariable contra su referencia, **sin ajustar por las demás**.
+
+- **HR \> 1** → factor asociado a mayor riesgo de muerte.
+
+- **HR \< 1** → factor asociado a menor riesgo (protector).
+
+- **IC que cruza 1** → no significativo (aunque p \< 0.05, mira siempre el IC).
+
+- **p en negrita** → asociación estadísticamente significativa al 5 %.
+
+**Ejemplo de lectura:** si `glasgow` tiene HR = 0.75 (IC 0.65–0.87, p \< 0.001), significa que **por cada punto adicional en la escala de Glasgow, la tasa instantánea de muerte se reduce un 25 %**.
+
+**Limitación importante:** son **HR crudos**, no ajustados. No controlan confusión entre covariables. Para eso se necesita un modelo **multivariable** (`coxph` con varias variables a la vez), que **no aparece en este documento** (el texto dice que se abordará en la siguiente sesión).
+
+##  — Imprimir la tabla
+
+```{r}
+tabla_cox
+```
+
+muestra en consola el objeto `tabla_cox` creado en el bloque 21.
+
+**Interpretación:** es la misma tabla anterior , ya renderizada. No recalcula nada; solo la imprime.

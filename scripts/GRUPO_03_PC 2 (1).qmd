@@ -1,0 +1,279 @@
+---
+title: "GRUPO 03 PC_1_1"
+author: "Alumnos Grupo 03"
+1. MARIA EVA CALDERON MORON
+2. HEMSY ILA ESPINAL SANTOS
+3. LUY MIGUEL HUAMAN ORE
+
+
+editor: visual
+---
+
+# PC1 - Práctica Calificada 2 y 3
+
+## \## a. Importación del dataset
+
+```{r}
+datos <- read.csv("bac_aguda.csv")
+
+head(datos)
+
+```
+
+# 
+
+# 6.1 Calcular media, mediana y desviación estándar
+
+```{r}
+datos_ejemplo <- c(12, 15, 14, 10, 18, 20, 16, 13, 17, 19)
+
+
+media <- mean(datos_ejemplo)
+mediana <- median(datos_ejemplo)
+desviacion <- sd(datos_ejemplo)
+```
+
+datos \<- c(12, 15, 18, 20, 22, 25, 30) media \<- mean(datos) mediana \<- median(datos) desviacion \<- sd(datos)
+
+print(media) print(mediana) print(desviacion)
+
+#Mostrar resultado
+
+```{r}
+# Mostrar resultados
+cat("\n=== 6.1 Media, Mediana y Desviación Estándar ===\n")
+cat("Datos:", datos_ejemplo, "\n")
+cat("Media:", media, "\n")
+cat("Mediana:", mediana, "\n")
+cat("Desviación estándar:", desviacion, "\n")
+```
+
+# 6.2 Crear un data frame y seleccionar una columna
+
+```{r}
+df_ejemplo <- data.frame(
+  Nombre = c("Ana", "Luis", "Maria", "Carlos", "Elena"),
+  Edad = c(23, 25, 22, 24, 26),
+  Calificacion = c(85, 90, 88, 92, 87),
+  Ciudad = c("Lima", "Arequipa", "Cusco", "Lima", "Trujillo")
+)
+
+cat("\n=== 6.2 Data Frame y Selección de Columna ===\n")
+print(df_ejemplo)
+```
+
+#Selecionar una columna específica (por ejemplo, la columna "Calificacion")
+
+```{r}
+columna_seleccionada <- df_ejemplo$Calificacion
+
+
+cat("\nColumna 'Calificacion' seleccionada:", columna_seleccionada, "\n")
+```
+
+# 6.2 Filtrar valores mayores a un numero
+
+#definir un umbral
+
+```{r}
+umbral <- 88
+
+```
+
+#Filtrar valores mayores al umbral en la columna calificacion
+
+```{r}
+
+valores_filtrados <- df_ejemplo$Calificacion[df_ejemplo$Calificacion > umbral]
+
+cat("\n=== 6.3 Filtrar valores mayores a", umbral, "===\n")
+cat("Valores mayores a", umbral, ":", valores_filtrados, "\n")
+```
+
+#Mostrar el data frame
+
+```{r}
+# Mostrar el data frame filtrado completo
+df_filtrado <- df_ejemplo[df_ejemplo$Calificacion > umbral, ]
+cat("Data frame filtrado:\n")
+print(df_filtrado)
+```
+
+# 6.4 Generar números aleatorios y calcular su varianza
+
+```{r}
+# Generar 20 números aleatorios entre 1 y 100
+set.seed(123)  # Para reproducibilidad
+aleatorios <- runif(20, min = 1, max = 100)
+
+# Calcular la varianza
+varianza <- var(aleatorios)
+
+cat("\n=== 6.4 Números Aleatorios y Varianza ===\n")
+cat("Números aleatorios generados:\n", aleatorios, "\n")
+cat("Varianza:", varianza, "\n")
+
+```
+
+# 6.5 Gráficos simples
+
+```{r}
+# Crear un vector de valores
+valores <- c(10, 20, 30, 40, 50)
+
+# Graficar con tipo "b" (ambos: puntos y líneas)
+cat("\n=== 6.5 Gráfico Simple ===\n")
+plot(valores, 
+     type = "b",      # "b" = both (puntos y líneas)
+     col = "blue", 
+     lwd = 2,
+     main = "Gráfico de Valores",
+     xlab = "Índice",
+     ylab = "Valor",
+     pch = 16)        # pch = 16 para puntos sólidos
+
+# También se puede usar el formato del PDF:
+# plot(valores, type = "o", col = "blue", lwd = 2)
+```
+
+# 6.6 Desarrollar cinco fórmulas estadísticas (ejemplos)
+
+```{r}
+cat("\n=== 6.6 Fórmulas Estadísticas ===\n")
+
+# Crear un vector de datos para los ejemplos
+x <- c(10, 12, 14, 16, 18, 20, 22, 24, 26, 28)
+
+cat("Datos de ejemplo:", x, "\n\n")
+
+# 1. Media
+media_x <- mean(x)
+cat("1. Media (x̄ = Σxi / n):", media_x, "\n")
+
+# 2. Mediana
+mediana_x <- median(x)
+cat("2. Mediana (valor central):", mediana_x, "\n")
+
+# 3. Varianza
+varianza_x <- var(x)
+cat("3. Varianza (s² = Σ(xi - x̄)² / (n-1)):", varianza_x, "\n")
+
+# 4. Desviación estándar
+desviacion_x <- sd(x)
+cat("4. Desviación estándar (s = √s²):", desviacion_x, "\n")
+
+# 5. Coeficiente de variación
+cv <- (sd(x) / mean(x)) * 100
+cat("5. Coeficiente de variación (CV = (s/x̄) × 100):", cv, "%\n")
+```
+
+```{r}
+cat("\n=== Otras Medidas Estadísticas ===\n")
+
+# Rango
+rango <- max(x) - min(x)
+cat("Rango (Xmax - Xmin):", rango, "\n")
+
+# Cuartiles
+q1 <- quantile(x, 0.25)
+q2 <- quantile(x, 0.50)
+q3 <- quantile(x, 0.75)
+cat("Q1 (Percentil 25):", q1, "\n")
+cat("Q2 (Percentil 50 / Mediana):", q2, "\n")
+cat("Q3 (Percentil 75):", q3, "\n")
+
+# Rango Intercuartílico (IQR)
+iqr <- IQR(x)
+cat("RIC (Q3 - Q1):", iqr, "\n")
+
+# Percentiles personalizados
+p90 <- quantile(x, 0.90)
+cat("Percentil 90:", p90, "\n")
+```
+
+\# Revisión de datos faltantes
+
+colSums(is.na(bac_aguda))
+
+\# Revisión de la variable sexo
+
+table(bac_aguda\$sexo, useNA = "ifany")
+
+\# Revisión de la variable raza
+
+table(bac_aguda\$raza, useNA = "ifany")
+
+\# Revisión de la variable mes
+
+table(bac_aguda\$mes, useNA = "ifany")
+
+\# Relación entre sexo y meningitis bacteriana aguda
+
+table(bac_aguda\$sexo, bac_aguda\$meningitis_bacteriana_aguda, useNA = "ifany")
+
+```{r}
+# Importación del dataset
+bac_aguda <- read.csv("C:/Users/Lenovo/Downloads/Data Set Asignada Grupos/bac_aguda.csv")
+
+# Visualización de las primeras filas
+head(bac_aguda)
+
+# Ver estructura del dataset
+str(bac_aguda)
+
+# Revisión de datos faltantes
+colSums(is.na(bac_aguda))
+# Revisión de la variable sexo
+table(bac_aguda$sexo, useNA = "ifany")
+
+# Revisión de la variable raza
+table(bac_aguda$raza, useNA = "ifany")
+
+# Revisión de la variable mes
+table(bac_aguda$mes, useNA = "ifany")
+
+# Relación entre sexo y meningitis bacteriana aguda
+table(bac_aguda$sexo, bac_aguda$meningitis_bacteriana_aguda, useNA = "ifany")
+
+```
+
+# PC1 - Práctica Calificada 3
+
+**6.7 Revisión de datos faltantes**
+
+Se realizó una revisión de los datos faltantes mediante las funciones `is.na()` y `colSums()`. Se identificaron valores `NA` en diferentes variables del dataset, por lo que esta revisión permite reconocer las variables que requieren atención durante el proceso de limpieza.
+
+colSums(is.na(bac_aguda))
+
+Asimismo, se revisaron las categorías de las variables `sexo`, `raza` y `mes`, identificándose valores faltantes y algunas diferencias en la forma de registro de las categorías. Por ello, se considera necesario revisar la codificación de las variables antes de realizar cualquier recodificación o modificación de los datos.
+
+**6.8 Limpieza de categorìas**
+
+Se revisaron las categorías de las variables cualitativas del dataset. En la variable `sexo` se identificaron las categorías `Femenino` y `2`, además de valores faltantes. Esta diferencia en el registro requiere una revisión de la codificación antes de realizar una recategorización.
+
+a ) table(bac_aguda\$sexo, useNA = "ifany")
+
+b\) table(bac_aguda\$raza, useNA = "ifany")
+
+c\) table(bac_aguda\$mes, useNA = "ifany")
+
+d\) table(bac_aguda$sexo, bac_aguda$meningitis_bacteriana_aguda, useNA = "ifany")
+
+```{r}
+bac_aguda_limpio <- bac_aguda
+table(bac_aguda_limpio$sexo, useNA = "ifany")
+table(bac_aguda_limpio$raza, useNA = "ifany")
+table(bac_aguda_limpio$mes, useNA = "ifany")
+bac_aguda_limpio <- subset(bac_aguda_limpio, !is.na(sexo))
+bac_aguda_limpio <- subset(bac_aguda_limpio, !is.na(raza))
+bac_aguda_limpio <- subset(bac_aguda_limpio, !is.na(mes))
+colSums(is.na(bac_aguda_limpio[, c("sexo", "raza", "mes")]))
+```
+
+```{r}
+str(bac_aguda_limpio)
+```
+
+```{r}
+write.csv(bac_aguda_limpio, "bac_aguda_limpio.csv", row.names = FALSE)
+```
