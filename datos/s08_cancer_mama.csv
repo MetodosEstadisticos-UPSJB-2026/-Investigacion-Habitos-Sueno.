@@ -1,0 +1,201 @@
+﻿ID,Nombre de la paciente,Edad (años),IMC (kg/m²),Tamaño tumoral (mm),Estadio clínico,Grado histológico,Receptores hormonales,HER2,Tratamiento inicial
+MAM-0001,Carolina Cárdenas Soto,54,24.9,89,III,3,Positivo,Negativo,Quimioterapia
+MAM-0002,Natalia Mendoza Silva,63,17.5,35,II,3,Positivo,Negativo,Quimioterapia
+MAM-0003,Mariana Aguilar Torres,45,29.2,41,II,2,Positivo,Negativo,Cirugía
+MAM-0004,Elena Flores Cruz,65,29.8,8,I,1,Positivo,Negativo,Cirugía
+,,,,,,,,,
+MAM-0006,Valeria Quispe Mendoza,52,19,39,II,3,Negativo,Positivo,Cirugía
+MAM-0007,Andrea Soto Campos,,,,,,,,
+,,,,,,,,,
+MAM-0009,Rosa Morales Castillo,75,28.3,15,I,2,Negativo,Negativo,Cirugía
+MAM-0010,Sofía Silva Navarro,72,37.1,29,II,2,Positivo,Negativo,Quimioterapia
+MAM-0011,Mónica Castillo Salazar,55,30.5,55,III,2,Positivo,Negativo,Quimioterapia
+MAM-0012,Camila Ruiz Rojas,42,28.8,29,III,2,Positivo,Negativo,Quimioterapia
+MAM-0013,Gabriela Torres Aguilar,59,36,41,II,2,Positivo,Negativo,Terapia dirigida
+MAM-0014,Claudia Navarro Quispe,46,29.8,41,II,2,Positivo,Negativo,Cirugía
+MAM-0015,Daniela Vargas Morales,68,20.6,27,II,3,Positivo,Positivo,Cirugía
+MAM-0016,Isabel Cruz Ruiz,32,39.8,43,II,2,Positivo,Positivo,Quimioterapia
+MAM-0017,Verónica Salazar Vargas,62,27.8,67,III,3,Positivo,Positivo,Quimioterapia
+MAM-0018,Patricia Herrera Herrera,,26,,II,2,Positivo,Negativo,
+MAM-0019,Teresa Paredes Cárdenas,45,32,31,III,3,Positivo,Negativo,Quimioterapia
+MAM-0020,Lucía Rojas Flores,60,26.7,45,II,2,Positivo,Negativo,Cirugía
+MAM-0021,Carolina Cárdenas Soto,51,26.1,15,I,3,Positivo,Negativo,Cirugía
+MAM-0022,Natalia Mendoza Silva,72,32.3,17,I,1,Positivo,Negativo,Cirugía
+MAM-0023,Mariana Aguilar Torres,72,27.4,17,I,1,Positivo,Negativo,Terapia hormonal
+MAM-0024,Elena Flores Cruz,59,30.9,8,I,3,Positivo,Positivo,Quimioterapia
+MAM-0025,Adriana Campos Paredes,47,32.2,78,IV,3,Positivo,Negativo,Terapia dirigida
+MAM-0026,Valeria Quispe Mendoza,77,28,15,I,2,Positivo,Negativo,Cirugía
+MAM-0027,Andrea Soto Campos,25,25.5,20,IV,1,Positivo,Negativo,Quimioterapia
+MAM-0028,Paola Medina Medina,48,27.4,17,I,1,Negativo,Positivo,Cirugía
+MAM-0029,Rosa Morales Castillo,58,30.5,20,II,1,Positivo,Positivo,Quimioterapia
+MAM-0030,Sofía Silva Navarro,69,36.5,21,II,2,Negativo,Negativo,Quimioterapia
+MAM-0031,Mónica Castillo Salazar,46,29.1,20,I,2,Positivo,Negativo,Quimioterapia
+MAM-0032,Camila Ruiz Rojas,71,29.8,33,II,2,Positivo,Negativo,Quimioterapia
+MAM-0033,Gabriela Torres Aguilar,62,30.6,17,I,1,Positivo,Negativo,Cirugía
+MAM-0034,Claudia Navarro Quispe,76,38.6,5,I,3,Negativo,Negativo,Cirugía
+MAM-0035,Daniela Vargas Morales,78,22.9,40,II,2,Positivo,Negativo,Cirugía
+MAM-0036,Isabel Cruz Ruiz,79,24.8,78,III,3,Negativo,Positivo,Cirugía
+MAM-0037,Verónica Salazar Vargas,49,30.5,65,IV,2,Positivo,Negativo,Terapia dirigida
+MAM-0038,Patricia Herrera Herrera,58,26.7,28,II,2,Positivo,Negativo,Quimioterapia
+MAM-0039,Teresa Paredes Cárdenas,52,24.8,81,III,3,Positivo,Negativo,Terapia dirigida
+MAM-0040,Lucía Rojas Flores,49,22.3,52,III,2,Positivo,Negativo,Terapia dirigida
+MAM-0041,Carolina Cárdenas Soto,36,23.9,50,II,3,Positivo,Negativo,Terapia hormonal
+MAM-0042,Natalia Mendoza Silva,75,29.2,45,II,2,Positivo,Negativo,Terapia hormonal
+MAM-0043,Mariana Aguilar Torres,60,27.9,27,IV,3,Positivo,Negativo,Terapia dirigida
+MAM-0044,Elena Flores Cruz,47,29.3,54,IV,2,Negativo,Negativo,Terapia dirigida
+MAM-0045,Adriana Campos Paredes,48,20.9,76,III,3,Positivo,Positivo,Quimioterapia
+MAM-0046,Valeria Quispe Mendoza,40,26.9,47,II,3,Negativo,Negativo,Cirugía
+MAM-0047,Andrea Soto Campos,49,36.4,22,II,3,Positivo,Negativo,Quimioterapia
+MAM-0048,Paola Medina Medina,43,27.6,19,I,2,Positivo,Negativo,Cirugía
+MAM-0049,Rosa Morales Castillo,60,26.4,38,III,3,Negativo,Positivo,Quimioterapia
+MAM-0050,Sofía Silva Navarro,40,29.8,57,III,3,Positivo,Negativo,Terapia dirigida
+MAM-0051,Mónica Castillo Salazar,43,26.8,11,I,1,Positivo,Positivo,Quimioterapia
+MAM-0052,Camila Ruiz Rojas,48,25.5,39,II,2,Positivo,Negativo,Cirugía
+MAM-0053,Gabriela Torres Aguilar,58,26.4,46,II,2,Positivo,Negativo,Terapia hormonal
+MAM-0054,Claudia Navarro Quispe,70,31.9,19,II,2,Positivo,Negativo,Cirugía
+MAM-0055,Daniela Vargas Morales,52,25.8,69,III-3,1,Positivo,Positivo,Terapia dirigida
+MAM-0056,Isabel Cruz Ruiz,73,33,16,I,1,Positivo,Negativo,Terapia hormonal
+MAM-0057,Verónica Salazar Vargas,54,25.6,34,II,2,Negativo,Positivo,Cirugía
+MAM-0058,Patricia Herrera Herrera,67,36,23,II,2,Positivo,Negativo,Terapia dirigida
+MAM-0059,Teresa Paredes Cárdenas,,,,,,,Positivo,Cirugía
+MAM-0060,Lucía Rojas Flores,47,26.5,15,I,1,Positivo,Negativo,Cirugía
+MAM-0061,Carolina Cárdenas Soto,51,28.3,18,I,1,Positivo,Negativo,Cirugía
+MAM-0062,Natalia Mendoza Silva,58,28.6,15,IV,3,Negativo,Negativo,Quimioterapia
+MAM-0063,Mariana Aguilar Torres,54,29.8,47,II,3,Positivo,Negativo,Quimioterapia
+MAM-0064,Elena Flores Cruz,82,27.2,14,I,2,Positivo,Positivo,Cirugía
+MAM-0065,Adriana Campos Paredes,50,28.4,11,I,2,Positivo,Negativo,Cirugía
+MAM-0066,Valeria Quispe Mendoza,61,25.5,33,II-2,3,Positivo,Positivo,Cirugía
+MAM-0067,Andrea Soto Campos,65,30.7,20,I,2,Positivo,Negativo,Cirugía
+MAM-0068,Paola Medina Medina,44,27.7,8,I,3,Positivo,Negativo,Cirugía
+MAM-0069,Rosa Morales Castillo,64,27.8,58,III,3,Positivo,Negativo,Quimioterapia
+MAM-0070,Sofía Silva Navarro,76,26,40,IV,3,Positivo,Positivo,Quimioterapia
+MAM-0071,Mónica Castillo Salazar,34,24.4,30,III,3,Positivo,Positivo,Quimioterapia
+MAM-0072,Camila Ruiz Rojas,63,24.7,40,II-2,2,Negativo,Positivo,Quimioterapia
+MAM-0073,Gabriela Torres Aguilar,60,18.8,31,II,2,Negativo,Negativo,Cirugía
+MAM-0074,Claudia Navarro Quispe,57,19.6,36,II,3,Positivo,Negativo,Cirugía
+MAM-0075,Daniela Vargas Morales,70,34.6,23,II,3,Negativo,Negativo,Quimioterapia
+MAM-0076,Isabel Cruz Ruiz,50,25,38,III,3,Positivo,Negativo,Quimioterapia
+MAM-0077,Verónica Salazar Vargas,71,18.4,13,I-1,2,Negativo,Negativo,Cirugía
+MAM-0078,Patricia Herrera Herrera,41,28.1,50,III,3,Positivo,Negativo,Cirugía
+MAM-0079,Teresa Paredes Cárdenas,,,,,,,,
+MAM-0080,Lucía Rojas Flores,37,30.8,32,II,1,Negativo,Positivo,Cirugía
+MAM-0081,Carolina Cárdenas Soto,54,28.5,24,II,1,Positivo,Negativo,Terapia hormonal
+MAM-0082,Natalia Mendoza Silva,75,31.9,69,IV,2,Positivo,Negativo,Quimioterapia
+MAM-0083,Mariana Aguilar Torres,48,31.3,24,II,3,Positivo,Negativo,Quimioterapia
+MAM-0084,Elena Flores Cruz,60,26,49,II,3,Negativo,Negativo,Cirugía
+MAM-0085,Adriana Campos Paredes,57,32.6,46,II,2,Positivo,Negativo,Quimioterapia
+MAM-0086,Valeria Quispe Mendoza,36,25.9,26,II,2,Positivo,Positivo,Terapia dirigida
+MAM-0087,Andrea Soto Campos,48,22.4,24,IV-4,2,Positivo,Negativo,Quimioterapia
+MAM-0088,Paola Medina Medina,50,30.3,64,III,3,Positivo,Positivo,Quimioterapia
+MAM-0089,Rosa Morales Castillo,57,33.1,65,IV,3,Negativo,Positivo,Quimioterapia
+MAM-0090,Sofía Silva Navarro,50,22.1,71,III,2,Positivo,Negativo,Quimioterapia
+MAM-0091,Mónica Castillo Salazar,64,42.5,95,III,2,Positivo,Negativo,Quimioterapia
+MAM-0092,Camila Ruiz Rojas,65,30.4,7,I,1,Positivo,Positivo,Cirugía
+MAM-0093,Gabriela Torres Aguilar,49,23,97,IV-4,3,Negativo,Positivo,Quimioterapia
+MAM-0094,Claudia Navarro Quispe,54,27.5,72,III,3,Positivo,Negativo,Quimioterapia
+MAM-0095,Daniela Vargas Morales,39,23.8,40,II,3,Positivo,Negativo,Quimioterapia
+MAM-0096,Isabel Cruz Ruiz,55,35.9,13,I,2,Positivo,Negativo,Cirugía
+MAM-0097,Verónica Salazar Vargas,46,26.8,27,II,3,Positivo,Negativo,Terapia dirigida
+MAM-0098,Patricia Herrera Herrera,67,25.3,51,III,3,Negativo,Negativo,Quimioterapia
+MAM-0099,Teresa Paredes Cárdenas,71,32.7,10,I,1,Positivo,Negativo,Cirugía
+MAM-0100,Lucía Rojas Flores,52,25.7,39,III-3,2,Positivo,Negativo,Quimioterapia
+MAM-0101,Carolina Cárdenas Soto,53,28.6,29,III-3,3,Positivo,Negativo,Quimioterapia
+MAM-0102,Natalia Mendoza Silva,55,34,8,I,2,Negativo,Negativo,Cirugía
+MAM-0103,Mariana Aguilar Torres,56,25.3,42,II,2,Positivo,Negativo,Cirugía
+MAM-0104,Elena Flores Cruz,55,26,23,II,1,Positivo,Positivo,Quimioterapia
+MAM-0105,Adriana Campos Paredes,50,25.4,31,II,3,Negativo,Negativo,Cirugía
+MAM-0106,Valeria Quispe Mendoza,52,30.4,36,II,2,Negativo,Positivo,Quimioterapia
+MAM-0107,Andrea Soto Campos,58,21.6,32,II,3,Positivo,Negativo,Cirugía
+MAM-0108,Paola Medina Medina,41,35.1,12,I,1,Negativo,Negativo,Quimioterapia
+MAM-0109,Rosa Morales Castillo,52,27.6,20,I,1,Positivo,Negativo,Cirugía
+MAM-0110,Sofía Silva Navarro,55,28.8,42,II-2,2,Negativo,Negativo,Cirugía
+MAM-0111,Mónica Castillo Salazar,50,25.9,88,III,3,Positivo,Negativo,Terapia dirigida
+MAM-0112,Camila Ruiz Rojas,60,26.6,18,II,2,Positivo,Negativo,Quimioterapia
+MAM-0113,Gabriela Torres Aguilar,60,27,13,I,2,Negativo,Negativo,Terapia hormonal
+MAM-0114,Claudia Navarro Quispe,48,26.9,57,III-3,2,Positivo,Negativo,Quimioterapia
+MAM-0115,Daniela Vargas Morales,32,21.6,88,III,2,Negativo,Positivo,Quimioterapia
+MAM-0116,Isabel Cruz Ruiz,,30.3,,,3,Positivo,Negativo,Cirugía
+MAM-0117,Verónica Salazar Vargas,46,30.6,20,I,1,Negativo,Negativo,Terapia hormonal
+MAM-0118,Patricia Herrera Herrera,59,26,89,III,2,Positivo,Negativo,Quimioterapia
+MAM-0119,Teresa Paredes Cárdenas,56,27,46,II,3,Negativo,Negativo,Quimioterapia
+MAM-0120,Lucía Rojas Flores,31,22.3,16,I,2,Negativo,Negativo,Quimioterapia
+MAM-0121,Carolina Cárdenas Soto,43,32.7,72,III,2,Positivo,Negativo,Quimioterapia
+MAM-0122,Natalia Mendoza Silva,53,25.6,29,IV-4,3,Positivo,Negativo,Quimioterapia
+MAM-0123,Mariana Aguilar Torres,69,26.3,11,I,1,Negativo,Negativo,Terapia hormonal
+MAM-0124,Elena Flores Cruz,37,30.2,52,III,2,Positivo,Positivo,Quimioterapia
+MAM-0125,Adriana Campos Paredes,25,29.1,13,I,2,Positivo,Positivo,Terapia hormonal
+MAM-0126,Valeria Quispe Mendoza,47,33.7,78,III,1,Positivo,Negativo,Quimioterapia
+MAM-0127,Andrea Soto Campos,51,20.8,37,II,1,Positivo,Negativo,Quimioterapia
+MAM-0128,Paola Medina Medina,36,20.3,70,III-3,3,Positivo,Negativo,Terapia dirigida
+MAM-0129,Rosa Morales Castillo,57,30.7,23,II,2,Positivo,Negativo,Cirugía
+MAM-0130,Sofía Silva Navarro,58,30,75,III,2,Positivo,Negativo,Cirugía
+MAM-0131,Mónica Castillo Salazar,79,37.7,41,II,2,Positivo,Positivo,Cirugía
+MAM-0132,Camila Ruiz Rojas,69,29.3,42,II,3,Positivo,Negativo,Quimioterapia
+MAM-0133,Gabriela Torres Aguilar,54,28.4,40,II,2,Negativo,Negativo,Terapia hormonal
+MAM-0134,Claudia Navarro Quispe,53,20,23,II,2,Positivo,Negativo,Cirugía
+MAM-0135,Daniela Vargas Morales,48,26.3,45,II,2,Positivo,Negativo,Quimioterapia
+MAM-0136,Isabel Cruz Ruiz,56,33.6,35,II,3,Negativo,Negativo,Quimioterapia
+MAM-0137,Verónica Salazar Vargas,53,28,34,II,2,Positivo,Positivo,Cirugía
+MAM-0138,Patricia Herrera Herrera,42,23.7,81,III-3,2,Negativo,Negativo,Terapia dirigida
+MAM-0139,Teresa Paredes Cárdenas,66,28.2,10,I,2,Positivo,Negativo,Cirugía
+MAM-0140,Lucía Rojas Flores,67,26.6,87,III,2,Negativo,Negativo,Quimioterapia
+MAM-0141,Carolina Cárdenas Soto,61,29.8,9,I,1,Positivo,Negativo,Cirugía
+MAM-0142,Natalia Mendoza Silva,53,28.8,19,I,1,Positivo,Negativo,Cirugía
+MAM-0143,Mariana Aguilar Torres,62,29.4,5,I,1,Negativo,Negativo,Cirugía
+MAM-0144,Elena Flores Cruz,49,19.7,13,I,1,Positivo,Negativo,Terapia dirigida
+MAM-0145,Adriana Campos Paredes,47,33.1,43,III-3,1,Positivo,Positivo,Quimioterapia
+MAM-0146,Valeria Quispe Mendoza,76,33,18,II,3,Positivo,Negativo,Quimioterapia
+MAM-0147,Andrea Soto Campos,52,30.5,41,II,2,Negativo,Negativo,Cirugía
+MAM-0148,Paola Medina Medina,49,27.1,47,II,2,Positivo,Negativo,Quimioterapia
+MAM-0149,Rosa Morales Castillo,47,23.7,30,II-2,3,Positivo,Negativo,Quimioterapia
+MAM-0150,Sofía Silva Navarro,57,32.1,19,II-2,3,Negativo,Negativo,Cirugía
+MAM-0151,Mónica Castillo Salazar,45,31.5,5,I,1,Positivo,Negativo,Cirugía
+MAM-0152,Camila Ruiz Rojas,41,24.5,47,III,3,Negativo,Negativo,Cirugía
+MAM-0153,Gabriela Torres Aguilar,48,23.5,57,III,2,Positivo,Negativo,Quimioterapia
+MAM-0154,Claudia Navarro Quispe,43,30.7,69,III,3,Positivo,Negativo,Quimioterapia
+MAM-0155,Daniela Vargas Morales,41,27.6,49,II,2,Positivo,Negativo,Quimioterapia
+MAM-0156,Isabel Cruz Ruiz,75,18.9,24,II-2,1,Positivo,Negativo,Cirugía
+MAM-0157,Verónica Salazar Vargas,56,25.1,52,III,2,Positivo,Negativo,Terapia dirigida
+MAM-0158,Patricia Herrera Herrera,74,17.6,17,II,2,Positivo,Negativo,Quimioterapia
+MAM-0159,Teresa Paredes Cárdenas,47,26.6,24,II,3,Positivo,Negativo,Quimioterapia
+MAM-0160,Lucía Rojas Flores,78,25,40,II,1,Positivo,Positivo,Quimioterapia
+MAM-0161,Carolina Cárdenas Soto,61,28.8,14,I,1,Positivo,Negativo,Cirugía
+MAM-0162,Natalia Mendoza Silva,34,28.6,44,III,2,Positivo,Negativo,Quimioterapia
+MAM-0163,Mariana Aguilar Torres,74,31.1,50,III,3,Negativo,Negativo,Quimioterapia
+MAM-0164,Elena Flores Cruz,47,30.5,6,I,1,Positivo,Negativo,Cirugía
+MAM-0165,Adriana Campos Paredes,74,24.3,87,III,2,Positivo,Negativo,Quimioterapia
+MAM-0166,Valeria Quispe Mendoza,53,32.8,38,II,2,Positivo,Negativo,Cirugía
+MAM-0167,Andrea Soto Campos,55,32.1,42,II,2,Positivo,Negativo,Quimioterapia
+MAM-0168,Paola Medina Medina,42,25.7,17,I,1,Positivo,Negativo,Cirugía
+MAM-0169,Rosa Morales Castillo,46,31.9,19,I,2,Positivo,Negativo,Quimioterapia
+MAM-0170,Sofía Silva Navarro,47,35.1,61,IV,3,Positivo,Positivo,Quimioterapia
+MAM-0171,Mónica Castillo Salazar,62,29.6,52,III,2,Positivo,Negativo,Terapia dirigida
+MAM-0172,Camila Ruiz Rojas,44,29.9,15,I,2,Positivo,Positivo,Cirugía
+MAM-0173,Gabriela Torres Aguilar,57,17.5,45,II,2,Negativo,Positivo,Cirugía
+MAM-0174,Claudia Navarro Quispe,62,30.4,41,II,2,Positivo,Negativo,Cirugía
+MAM-0175,Daniela Vargas Morales,63,30.7,25,II,2,Negativo,Negativo,Quimioterapia
+MAM-0176,Isabel Cruz Ruiz,52,27.7,43,II,3,Positivo,Negativo,Quimioterapia
+MAM-0177,Verónica Salazar Vargas,40,28.6,42,III,3,Positivo,Negativo,Terapia hormonal
+MAM-0178,Patricia Herrera Herrera,54,17.5,36,IV,2,Negativo,Positivo,Quimioterapia
+MAM-0179,Teresa Paredes Cárdenas,49,22.6,48,II,1,Positivo,Negativo,Quimioterapia
+MAM-0180,Lucía Rojas Flores,49,29,30,II,3,Positivo,Negativo,Quimioterapia
+MAM-0181,Carolina Cárdenas Soto,51,26.4,72,III,3,Negativo,Negativo,Quimioterapia
+MAM-0182,Natalia Mendoza Silva,53,34.8,61,III,3,Positivo,Negativo,Quimioterapia
+MAM-0183,Mariana Aguilar Torres,61,28.5,16,II,3,Negativo,Negativo,Quimioterapia
+MAM-0184,Elena Flores Cruz,50,35.9,80,III,2,Negativo,Negativo,Quimioterapia
+MAM-0185,Adriana Campos Paredes,46,26.3,28,II,2,Positivo,Negativo,Quimioterapia
+MAM-0186,Valeria Quispe Mendoza,51,18.4,10,I,2,Positivo,Negativo,Cirugía
+MAM-0187,Andrea Soto Campos,53,27.8,20,I,1,Positivo,Negativo,Cirugía
+MAM-0188,Paola Medina Medina,,,,,,,,
+MAM-0189,Rosa Morales Castillo,48,27.3,28,III,2,Positivo,Positivo,Quimioterapia
+MAM-0190,Sofía Silva Navarro,40,28,16,I,3,Positivo,Positivo,Cirugía
+MAM-0191,Mónica Castillo Salazar,84,21.4,50,II,2,Positivo,Negativo,Cirugía
+MAM-0192,Camila Ruiz Rojas,49,19.5,39,II,3,Positivo,Negativo,Cirugía
+MAM-0193,Gabriela Torres Aguilar,34,26,18,I,2,Positivo,Positivo,Cirugía
+MAM-0194,Claudia Navarro Quispe,53,26.2,18,II,3,Positivo,Positivo,Terapia hormonal
+MAM-0195,Daniela Vargas Morales,48,27.8,19,II,3,Positivo,Negativo,Cirugía
+MAM-0196,Isabel Cruz Ruiz,70,33.3,38,III,3,Positivo,Negativo,Quimioterapia
+MAM-0197,Verónica Salazar Vargas,46,23.9,36,II,2,Positivo,Negativo,Terapia hormonal
+MAM-0198,Patricia Herrera Herrera,68,28,38,II,3,Positivo,Negativo,Cirugía
+MAM-0199,,,,,,,,,
+MAM-0200,Lucía Rojas Flores,46,29.8,,II,2,Positivo,Negativo,Quimioterapia
